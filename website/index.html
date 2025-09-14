@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hudson’s Hetic Airways</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100%;
+      scroll-behavior: smooth;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      color: #333;
+      overflow: hidden; /* disables free page scroll */
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      color: white;
+      padding: 2rem 1rem 6rem 1rem; /* extra bottom padding for nav spacing */
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: translateY(-30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+    }
+
+    header.show h1,
+    header.show p {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    nav {
+      position: fixed; /* keep nav always visible */
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      background: #333;
+      padding: 0.75rem 0;
+      z-index: 1000; /* above everything */
+    }
+
+    nav a {
+      margin: 0 20px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      position: relative;
+      transition: color 0.3s ease, transform 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffca28;
+      transform: scale(1.1);
+    }
+
+    nav a.active {
+      color: #ffca28;
+    }
+
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 3px;
+      background: #ffca28;
+      border-radius: 2px;
+      opacity: 1;
+      transform: scaleX(1);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    section, header {
+      height: 100vh;
+      overflow-y: auto; /* internal scroll inside each section */
+      padding: 6rem 2rem 2rem 2rem; /* leave space for fixed nav */
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      color: #006064;
+      margin-bottom: 1rem;
+    }
+
+    section p {
+      font-size: 1.2rem;
+      max-width: 900px;
+      margin: 0 auto 2rem auto;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .logo {
+      width: 280px;
+      margin: 20px auto;
+      display: block;
+      border: 5px solid #ffca28;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      transition: transform 1s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    .contact-links a {
+      display: inline-block;
+      margin: 0.5rem;
+      padding: 0.7rem 1.2rem;
+      background: #ff512f;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .contact-links a:hover {
+      background: #dd2476;
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+    }
+
+    /* Flying planes animation */
+    @keyframes takeOffCurve {
+      0%   { transform: translateX(-150px) translateY(100vh) rotate(-20deg); opacity: 0; }
+      10%  { transform: translateX(0vw) translateY(70vh) rotate(-10deg); opacity: 1; }
+      30%  { transform: translateX(25vw) translateY(50vh) rotate(15deg); }
+      50%  { transform: translateX(50vw) translateY(30vh) rotate(-10deg); }
+      70%  { transform: translateX(75vw) translateY(20vh) rotate(10deg); }
+      90%  { transform: translateX(100vw) translateY(10vh) rotate(0deg); }
+      100% { transform: translateX(120vw) translateY(-10vh) rotate(0deg); opacity: 0; }
+    }
+
+    .paper-plane {
+      position: fixed;
+      bottom: 0;
+      left: -200px;
+      width: 120px;
+      height: 120px;
+      background: url('plane.png') no-repeat center/contain;
+      animation: takeOffCurve 16s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .paper-plane.second {
+      animation-duration: 20s;
+      animation-delay: 6s;
+    }
+
+    .paper-plane.third {
+      animation-duration: 18s;
+      animation-delay: 3s;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hudson’s Hetic Airways</h1>
+    <p>Where paper planes take flight and imagination knows no limits</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="home">
+    <h2>Welcome</h2>
+    <p>
+      Welcome to Hudson’s Hetic Airways! Here, every paper plane is more than just folded paper—it’s a journey, a creation, and a spark of imagination. Whether you are fascinated by physics, captivated by design, or simply curious about the art of flight, you’ll find inspiration and fun. Our mission is to combine imagination with skill, providing engaging experiences that ignite curiosity, encourage experimentation, and showcase the beauty of simple yet ingenious creations.
+    </p>
+    <img src="logo.png" alt="Hudson’s Hetic Airways Logo" class="logo">
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      My name is Hudson, and I’ve always been someone who loves exploring ideas and creating things. I’m fascinated by science, especially physics, where I enjoy diving deep into theories like string theory, M-theory, and quantum field theory. Mathematics plays a big part in that journey as well, and I’ve developed a strong interest in calculus. I like the way calculus connects abstract concepts with real-world applications, from describing motion and change to explaining the forces that shape the universe.
+    </p>
+    <p>
+      Alongside my love for learning, I enjoy building and experimenting with hands-on projects. I have a passion for RC jets, especially turbine-powered models, and I’m always interested in discovering what’s new, the biggest, and the most advanced. I also design paper planes, trying out different materials and creative approaches to make something unique. Experimenting with different weights, folds, and designs allows me to see how small adjustments can create dramatically different results in flight patterns.
+    </p>
+    <p>
+      Technology is another part of my journey. I’m learning Python and C++ with the goal of building my own games in Unreal Engine, combining my love for programming with creativity. I enjoy creating projects where technical precision meets artistic design, and seeing how logical systems can produce beautiful results.
+    </p>
+    <p>
+      For me, life is about curiosity, creativity, and persistence. I want to keep learning, building, and taking on challenges that push me forward. My story is still being written, but I’m determined to make it one filled with innovation, growth, and exciting projects.
+    </p>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <p>
+      Hudson Hetic Airways offers a variety of services designed to bring creativity, innovation, and learning together. We provide custom paper plane designs for individuals, schools, and community groups, tailoring each project to skill level, age, and interests. Our designs are unique, engaging, and challenge participants to think critically while having fun.
+    </p>
+    <p>
+         </p>
+    <p>
+     
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      We would love to hear from you! Whether you’re interested in collaborations, workshops, or simply want to say hello, you can reach us directly via email.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:hhirsch@online.investigator.sa.edu.au">Email Us</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Hudson’s Hetic Airways</p>
+  </footer>
+
+  <!-- Flying planes -->
+  <div class="paper-plane"></div>
+  <div class="paper-plane second"></div>
+  <div class="paper-plane third"></div>
+
+  <script>
+    const sections = document.querySelectorAll("section, header");
+    const navLinks = document.querySelectorAll("nav a");
+
+    // Header fade-in animation
+    window.addEventListener("load", () => {
+      const header = document.querySelector("header");
+      header.classList.add("show");
+    });
+
+    // Smooth scroll on nav click
+    navLinks.forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const targetId = link.getAttribute("href").substring(1);
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+
+    // Highlight active nav link while scrolling
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120; // adjust for nav height
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href").includes(current)) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
